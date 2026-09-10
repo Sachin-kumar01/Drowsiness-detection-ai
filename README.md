@@ -1,131 +1,71 @@
-# AI Drowsiness Detection System
+# 🤖 AI Drowsiness Detection System
 
 ## Overview
 
-The AI Drowsiness Detection System is a computer vision-based application developed to detect driver fatigue in real time. The system continuously monitors the driver's eye movements through a webcam and identifies signs of drowsiness. If the driver's eyes remain closed for a predefined duration, an alarm is triggered to alert the driver and help prevent accidents.
+The AI Drowsiness Detection System is a real-time computer vision-based application designed to detect signs of driver drowsiness using a webcam. The system continuously monitors the user's eyes and calculates the Eye Aspect Ratio (EAR) using facial landmarks.
 
-This project demonstrates the practical use of Artificial Intelligence, Machine Learning, and Computer Vision for enhancing road safety.
+When the user's eyes remain closed for a predefined number of consecutive frames, the system identifies a possible drowsiness condition and automatically triggers an audio alarm to alert the user.
+
+This project demonstrates the practical application of Artificial Intelligence and Computer Vision techniques for driver safety and fatigue monitoring.
 
 ---
 
 ## Features
 
-* Real-time face detection
-* Eye Aspect Ratio (EAR) based drowsiness detection
-* Live webcam monitoring
-* Instant audio alert on drowsiness detection
-* Fast and accurate processing
-* Lightweight and easy to use
-* Simple and user-friendly implementation
+- Real-time face detection
+- Real-time eye detection
+- Eye Aspect Ratio (EAR) based drowsiness detection
+- 68-point facial landmark detection
+- Live webcam monitoring
+- Automatic audio alarm
+- Visual "DROWSINESS ALERT!" warning
+- Consecutive frame-based detection
+- Lightweight and easy to use
+- Real-time image processing
+- Simple and practical computer vision implementation
 
 ---
 
 ## Technologies Used
 
-* Python
-* OpenCV
-* Dlib
-* NumPy
-* SciPy
-* imutils
-* Pygame / Playsound
+- Python
+- OpenCV
+- Dlib
+- NumPy
+- SciPy
+- imutils
+- Pygame
 
 ---
 
-## Installation
+## How the System Works
 
-Clone the repository:
+The system uses the **Eye Aspect Ratio (EAR)** to determine whether the user's eyes are open or closed.
 
-```bash
-git clone https://github.com/Sachin-kumar01/Drowsiness-detection-ai.git
-```
-
-Move into the project directory:
-
-```bash
-cd Drowsiness-detection-ai
-```
-
-Install the required dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Run the application:
-
-```bash
-python app.py
-```
-
-> If your main Python file has a different name, replace `app.py` with the correct filename.
-
----
-
-## Project Structure
-
-```text
-Drowsiness-detection-ai/
-│
-├── app.py
-├── requirements.txt
-├── models/
-├── static/
-├── templates/
-├── alarm.wav
-└── README.md
-```
-
----
-
-## How It Works
+The process works as follows:
 
 1. The webcam captures live video frames.
-2. The driver's face is detected.
-3. Facial landmarks are extracted.
-4. Eye Aspect Ratio (EAR) is calculated.
-5. If the EAR remains below the threshold for a certain number of frames, the driver is considered drowsy.
-6. An alarm is activated to alert the driver.
+2. The video frame is resized for faster processing.
+3. The frame is converted into grayscale.
+4. Dlib detects the face.
+5. The 68-point facial landmark model detects facial landmarks.
+6. The left and right eye landmarks are extracted.
+7. EAR is calculated for both eyes.
+8. The average EAR value is calculated.
+9. If the EAR goes below the predefined threshold, the system considers the eyes closed.
+10. Consecutive closed-eye frames are counted.
+11. If the eyes remain closed for the required number of frames, drowsiness is detected.
+12. The audio alarm is activated.
+13. When the eyes open again, the counter is reset and the alarm stops.
 
 ---
 
-## Future Enhancements
+## Eye Aspect Ratio (EAR)
 
-* Driver activity report generation
-* Cloud-based monitoring
-* Mobile application support
-* Voice assistant integration
-* GPS-based emergency notification
-* Dashboard for analytics
-* Multiple driver support
+The Eye Aspect Ratio is the main mathematical technique used for detecting eye closure.
 
----
+The EAR is calculated using six landmark points around each eye.
 
-## Applications
-
-* Driver Safety Monitoring
-* Smart Transportation Systems
-* Commercial Fleet Management
-* Taxi and Cab Services
-* Logistics and Delivery Vehicles
-* Research and Academic Projects
-
----
-
-## Author
-
-Sachin Kumar
-
-GitHub: https://github.com/Sachin-kumar01
-
----
-
-## License
-
-This project is developed for educational and research purposes.
-
----
-
-## Support
-
+```text
+EAR = (A + B) / (2 × C)
 If you find this project useful, consider giving it a star on GitHub.
